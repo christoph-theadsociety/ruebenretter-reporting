@@ -15,7 +15,13 @@
     "roas": 0.33,
     "purchases": 31,
     "cost_per_purchase": 94.79,
-    "conversion_rate": 0.523
+    "conversion_rate": 0.523,
+    "add_to_cart": 485,
+    "cost_per_atc": 6.06,
+    "initiate_checkout": 395,
+    "atc_rate": 8.182,
+    "checkout_rate": 81.443,
+    "purchase_rate": 7.848
   },
   {
     "month": "2025-09",
@@ -33,7 +39,13 @@
     "roas": 0.518,
     "purchases": 48,
     "cost_per_purchase": 61.59,
-    "conversion_rate": 1.151
+    "conversion_rate": 1.151,
+    "add_to_cart": 287,
+    "cost_per_atc": 10.3,
+    "initiate_checkout": 243,
+    "atc_rate": 6.882,
+    "checkout_rate": 84.669,
+    "purchase_rate": 19.753
   },
   {
     "month": "2025-10",
@@ -51,7 +63,13 @@
     "roas": 0.507,
     "purchases": 55,
     "cost_per_purchase": 56.96,
-    "conversion_rate": 0.65
+    "conversion_rate": 0.65,
+    "add_to_cart": 483,
+    "cost_per_atc": 6.49,
+    "initiate_checkout": 405,
+    "atc_rate": 5.707,
+    "checkout_rate": 83.851,
+    "purchase_rate": 13.58
   },
   {
     "month": "2025-11",
@@ -69,7 +87,13 @@
     "roas": 0.433,
     "purchases": 50,
     "cost_per_purchase": 71.58,
-    "conversion_rate": 0.765
+    "conversion_rate": 0.765,
+    "add_to_cart": 365,
+    "cost_per_atc": 9.81,
+    "initiate_checkout": 283,
+    "atc_rate": 5.584,
+    "checkout_rate": 77.534,
+    "purchase_rate": 17.668
   },
   {
     "month": "2025-12",
@@ -87,7 +111,13 @@
     "roas": 0.495,
     "purchases": 47,
     "cost_per_purchase": 62.52,
-    "conversion_rate": 0.666
+    "conversion_rate": 0.666,
+    "add_to_cart": 268,
+    "cost_per_atc": 10.96,
+    "initiate_checkout": 244,
+    "atc_rate": 3.798,
+    "checkout_rate": 91.045,
+    "purchase_rate": 19.262
   },
   {
     "month": "2026-01",
@@ -105,7 +135,13 @@
     "roas": 0.602,
     "purchases": 70,
     "cost_per_purchase": 51.25,
-    "conversion_rate": 0.672
+    "conversion_rate": 0.672,
+    "add_to_cart": 488,
+    "cost_per_atc": 7.35,
+    "initiate_checkout": 410,
+    "atc_rate": 4.683,
+    "checkout_rate": 84.016,
+    "purchase_rate": 17.073
   },
   {
     "month": "2026-02",
@@ -123,7 +159,13 @@
     "roas": 1.069,
     "purchases": 203,
     "cost_per_purchase": 28.45,
-    "conversion_rate": 2.114
+    "conversion_rate": 2.114,
+    "add_to_cart": 1530,
+    "cost_per_atc": 3.78,
+    "initiate_checkout": 1134,
+    "atc_rate": 15.936,
+    "checkout_rate": 74.118,
+    "purchase_rate": 17.901
   },
   {
     "month": "2026-03",
@@ -141,7 +183,13 @@
     "roas": 1.141,
     "purchases": 341,
     "cost_per_purchase": 26.68,
-    "conversion_rate": 2.225
+    "conversion_rate": 2.225,
+    "add_to_cart": 2548,
+    "cost_per_atc": 3.57,
+    "initiate_checkout": 2022,
+    "atc_rate": 16.629,
+    "checkout_rate": 79.356,
+    "purchase_rate": 16.864
   },
   {
     "month": "2026-04",
@@ -159,7 +207,13 @@
     "roas": 0.991,
     "purchases": 281,
     "cost_per_purchase": 31.01,
-    "conversion_rate": 1.93
+    "conversion_rate": 1.93,
+    "add_to_cart": 1933,
+    "cost_per_atc": 4.51,
+    "initiate_checkout": 1462,
+    "atc_rate": 13.273,
+    "checkout_rate": 75.634,
+    "purchase_rate": 19.22
   },
   {
     "month": "2026-05",
@@ -177,7 +231,13 @@
     "roas": 1.462,
     "purchases": 345,
     "cost_per_purchase": 22.0,
-    "conversion_rate": 2.776
+    "conversion_rate": 2.776,
+    "add_to_cart": 1865,
+    "cost_per_atc": 4.07,
+    "initiate_checkout": 1356,
+    "atc_rate": 15.008,
+    "checkout_rate": 72.708,
+    "purchase_rate": 25.442
   },
   {
     "month": "2026-06",
@@ -195,7 +255,13 @@
     "roas": 1.4,
     "purchases": 314,
     "cost_per_purchase": 25.74,
-    "conversion_rate": 2.977
+    "conversion_rate": 2.977,
+    "add_to_cart": 1888,
+    "cost_per_atc": 4.28,
+    "initiate_checkout": 1571,
+    "atc_rate": 17.899,
+    "checkout_rate": 83.21,
+    "purchase_rate": 19.987
   },
   {
     "month": "2026-07",
@@ -213,7 +279,13 @@
     "roas": 1.139,
     "purchases": 229,
     "cost_per_purchase": 27.6,
-    "conversion_rate": 2.0
+    "conversion_rate": 2.0,
+    "add_to_cart": 2263,
+    "cost_per_atc": 2.79,
+    "initiate_checkout": 1726,
+    "atc_rate": 19.766,
+    "checkout_rate": 76.27,
+    "purchase_rate": 13.268
   },
   {
     "month": "2026-08",
@@ -231,7 +303,13 @@
     "roas": 1.071,
     "purchases": 303,
     "cost_per_purchase": 28.38,
-    "conversion_rate": 2.23
+    "conversion_rate": 2.23,
+    "add_to_cart": 1919,
+    "cost_per_atc": 4.48,
+    "initiate_checkout": 1458,
+    "atc_rate": 14.124,
+    "checkout_rate": 75.977,
+    "purchase_rate": 20.782
   },
   {
     "month": "2026-09",
@@ -239,17 +317,23 @@
     "month_num": 9,
     "date_start": "2026-09-01",
     "date_stop": "2026-09-30",
-    "spend": 6111.3,
-    "link_clicks": 10269,
-    "cpc": 0.595,
-    "ctr": 2.031,
-    "impressions": 505727,
-    "cpm": 12.08,
-    "revenue": 5770.03,
-    "roas": 0.944,
-    "purchases": 211,
-    "cost_per_purchase": 28.96,
-    "conversion_rate": 2.055
+    "spend": 5998.47,
+    "link_clicks": 9870,
+    "cpc": 0.608,
+    "ctr": 2.013,
+    "impressions": 490206,
+    "cpm": 12.24,
+    "revenue": 5686.06,
+    "roas": 0.948,
+    "purchases": 208,
+    "cost_per_purchase": 28.84,
+    "conversion_rate": 2.107,
+    "add_to_cart": 747,
+    "cost_per_atc": 8.03,
+    "initiate_checkout": 546,
+    "atc_rate": 7.568,
+    "checkout_rate": 73.092,
+    "purchase_rate": 38.095
   },
   {
     "month": "2026-10",
@@ -267,7 +351,13 @@
     "roas": 0.812,
     "purchases": 171,
     "cost_per_purchase": 33.85,
-    "conversion_rate": 1.41
+    "conversion_rate": 1.41,
+    "add_to_cart": 605,
+    "cost_per_atc": 9.57,
+    "initiate_checkout": 390,
+    "atc_rate": 4.99,
+    "checkout_rate": 64.463,
+    "purchase_rate": 43.846
   },
   {
     "month": "2026-11",
@@ -285,6 +375,12 @@
     "roas": 0.741,
     "purchases": 128,
     "cost_per_purchase": 39.48,
-    "conversion_rate": 1.213
+    "conversion_rate": 1.213,
+    "add_to_cart": 590,
+    "cost_per_atc": 8.56,
+    "initiate_checkout": 349,
+    "atc_rate": 5.59,
+    "checkout_rate": 59.153,
+    "purchase_rate": 36.676
   }
 ]
