@@ -1,0 +1,136 @@
+{
+  "konzepte": [
+    {
+      "konzept": "KW49_Versandkostenfrei_Mix_Most",
+      "kw": 49,
+      "start": "2026-12-01",
+      "thema": "Versandkostenfrei",
+      "format": "Bild",
+      "anzeigen": 3,
+      "spend": 291.97,
+      "purchases": 9,
+      "ergebnis": "Läuft",
+      "cpa": 32.44
+    },
+    {
+      "konzept": "KW48_BlackWeek_Alle_Most",
+      "kw": 48,
+      "start": "2026-11-23",
+      "thema": "Black Week",
+      "format": "Bild, Video",
+      "anzeigen": 3,
+      "spend": 233.81,
+      "purchases": 3,
+      "ergebnis": "Beendet",
+      "cpa": 77.94
+    },
+    {
+      "konzept": "KW48_BlackFriday_Alle_Most",
+      "kw": 48,
+      "start": "2026-11-23",
+      "thema": "Black Friday",
+      "format": "Bild",
+      "anzeigen": 1,
+      "spend": 21.46,
+      "purchases": 0,
+      "ergebnis": "Läuft",
+      "cpa": null
+    },
+    {
+      "konzept": "KW47_KeinPlastik_Umweltbewusste_Problem",
+      "kw": 47,
+      "start": "2026-11-19",
+      "thema": "Kein Plastik · Umweltbewusste",
+      "format": "Bild, Video",
+      "anzeigen": 3,
+      "spend": 258.94,
+      "purchases": 5,
+      "ergebnis": "Wird weiterentwickelt",
+      "cpa": 51.79
+    },
+    {
+      "konzept": "KW47_Nachhaltig_Umweltbewusste_Unaware",
+      "kw": 47,
+      "start": "2026-11-19",
+      "thema": "Nachhaltig · Umweltbewusste",
+      "format": "Bild, Video",
+      "anzeigen": 3,
+      "spend": 200.91,
+      "purchases": 6,
+      "ergebnis": "Wird weiterentwickelt",
+      "cpa": 33.48
+    },
+    {
+      "konzept": "KW47_Clementinen_Aktion_Mix_Product",
+      "kw": 47,
+      "start": "2026-11-19",
+      "thema": "Clementinen · Aktion",
+      "format": "Bild, Video",
+      "anzeigen": 3,
+      "spend": 267.28,
+      "purchases": 7,
+      "ergebnis": "Beendet",
+      "cpa": 38.18
+    },
+    {
+      "konzept": "KW46_Einkaufsstress_Familien_Solution",
+      "kw": 46,
+      "start": "2026-11-12",
+      "thema": "Einkaufsstress · Familien",
+      "format": "Bild",
+      "anzeigen": 3,
+      "spend": 135.53,
+      "purchases": 1,
+      "ergebnis": "Beendet",
+      "cpa": 135.53
+    },
+    {
+      "konzept": "KW46_Zitrusbox_Rabatt_Alle_Most",
+      "kw": 46,
+      "start": "2026-11-12",
+      "thema": "Zitrusbox · Rabatt",
+      "format": "Bild",
+      "anzeigen": 3,
+      "spend": 369.25,
+      "purchases": 8,
+      "ergebnis": "Läuft",
+      "cpa": 46.16
+    },
+    {
+      "konzept": "KW45_Abwechslung_Familien_Mix",
+      "kw": 45,
+      "start": "2026-11-05",
+      "thema": "Abwechslung · Familien",
+      "format": "Bild, Video",
+      "anzeigen": 3,
+      "spend": 255.85,
+      "purchases": 9,
+      "ergebnis": "Gewinner – läuft im Scaling",
+      "cpa": 28.43
+    },
+    {
+      "konzept": "KW45_OhneSchleppen_Familien_Mix",
+      "kw": 45,
+      "start": "2026-11-05",
+      "thema": "Ohne Schleppen · Familien",
+      "format": "Bild",
+      "anzeigen": 3,
+      "spend": 240.01,
+      "purchases": 4,
+      "ergebnis": "Beendet",
+      "cpa": 60.0
+    },
+    {
+      "konzept": "KW44_Mix_Mix_Mix",
+      "kw": 44,
+      "start": "2026-10-29",
+      "thema": "Mix",
+      "format": "Video",
+      "anzeigen": 3,
+      "spend": 762.44,
+      "purchases": 18,
+      "ergebnis": "Beendet",
+      "cpa": 42.36
+    }
+  ]
+}
