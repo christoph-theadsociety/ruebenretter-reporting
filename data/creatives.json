@@ -1,0 +1,77 @@
+{
+  "kw": "KW49",
+  "von": "2026-11-30",
+  "bis": "2026-12-06",
+  "ads": [
+    {
+      "ad_id": "52572181106994",
+      "name": "KW49_Image_BoldClaim_Versandkostenfrei_Mix_Most_V3",
+      "kampagne": "TAS - Aktionen - APSC ABO",
+      "ueberschrift": "Jetzt Rübenretter werden",
+      "bild": "data/img/52572181106994.jpg",
+      "spend": 244.07,
+      "anteil": 40.2,
+      "purchases": 7,
+      "revenue": 207.49,
+      "roas": 0.85,
+      "cpa": 34.87,
+      "ctr": 1.342
+    },
+    {
+      "ad_id": "52566667921194",
+      "name": "KW44_Video_UGC_Mix_Mix_Mix_V1",
+      "kampagne": "TAS - Scaling - APSC CBO",
+      "ueberschrift": "Frisch. Regional. Gerettet. 💚",
+      "bild": "data/img/52566667921194.jpg",
+      "spend": 75.68,
+      "anteil": 12.5,
+      "purchases": 1,
+      "revenue": 26.98,
+      "roas": 0.357,
+      "cpa": 75.68,
+      "ctr": 2.374
+    },
+    {
+      "ad_id": "52569881808194",
+      "name": "KW47_Clementinen_Image_Angebot_Aktion_Mix_Product_V1",
+      "kampagne": "TAS - Aktionen - APSC ABO",
+      "ueberschrift": "Ab 22,99 € + Versand",
+      "bild": "data/img/52569881808194.jpg",
+      "spend": 54.08,
+      "anteil": 8.9,
+      "purchases": 0,
+      "revenue": 0.0,
+      "roas": 0.0,
+      "cpa": 0.0,
+      "ctr": 0.855
+    },
+    {
+      "ad_id": "52572181059994",
+      "name": "KW49_Image_BoldClaim_Versandkostenfrei_Mix_Most_V2",
+      "kampagne": "TAS - Aktionen - APSC ABO",
+      "ueberschrift": "Jetzt Rübenretter werden",
+      "bild": "data/img/52572181059994.jpg",
+      "spend": 46.67,
+      "anteil": 7.7,
+      "purchases": 2,
+      "revenue": 57.07,
+      "roas": 1.223,
+      "cpa": 23.34,
+      "ctr": 1.253
+    },
+    {
+      "ad_id": "52561967483594",
+      "name": "Test - KW9_VideoAd_Founder_v3 – Kopie",
+      "kampagne": "TAS - Scaling - APSC CBO",
+      "ueberschrift": "Frisch. Regional. Nachhaltig.💚",
+      "bild": "data/img/52561967483594.jpg",
+      "spend": 44.43,
+      "anteil": 7.3,
+      "purchases": 1,
+      "revenue": 26.98,
+      "roas": 0.607,
+      "cpa": 44.43,
+      "ctr": 2.509
+    }
+  ]
+}
