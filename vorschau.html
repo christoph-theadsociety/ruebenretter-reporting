@@ -193,6 +193,14 @@
   .badge{ display:inline-block; padding:3px 9px; border-radius:999px; font:700 11px/1.4 var(--font-body); background:var(--surface-2); color:#000; white-space:nowrap; box-shadow:0 1px 3px rgba(0,0,0,.25); }
   .badge.gut{ background:rgb(173,209,177); } .badge.mittel{ background:rgb(246,226,160); } .badge.aus{ background:rgb(232,175,170); }
   .hint{ font:12px/1.5 var(--font-body); color:var(--ink-muted); margin:12px 0 0; }
+  .vs-gut{ color:#2e7d4f; } .vs-schlecht{ color:#c0392b; }
+  .creative-card dd small{ font-weight:500; color:var(--ink-muted); margin-left:4px; }
+  .toggle-row{ display:flex; gap:8px; }
+  .gruppen{ display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:18px; }
+  .gruppe h3{ font:700 12px/1.2 var(--font-body); text-transform:uppercase; letter-spacing:.06em; color:var(--ink-muted); margin:0 0 8px; }
+  .g-zeile{ display:grid; grid-template-columns:1fr auto auto; gap:10px; align-items:center; padding:7px 0; border-bottom:1px solid var(--grid); font:13px/1.3 var(--font-body); }
+  .g-zeile .g-name{ font-weight:600; color:var(--ink); } .g-zeile .g-name small{ display:block; font-weight:500; color:var(--ink-muted); font-size:11px; }
+  .g-zeile .g-spend{ color:var(--ink-muted); font-variant-numeric:tabular-nums; }
   @media (max-width:700px){ .funnel{ grid-template-columns:1fr 1fr; } .funnel-step{ border-right:1.5px solid var(--grid); border-radius:0 !important; } }
 </style>
 </head>
@@ -348,9 +356,21 @@
   <section class="panel" id="creativesPanel" hidden>
     <div class="section-heading">
       <h2 class="section-title">Top-Creatives<span class="kw-tag" id="creativesKw"></span></h2>
+      <div class="toggle-row">
+        <button type="button" class="toggle-btn is-active" id="crBesteBtn">Beste nach Ziel</button>
+        <button type="button" class="toggle-btn" id="crSpendBtn">Größte Ausgaben</button>
+      </div>
     </div>
     <div class="creative-grid" id="creativeGrid"></div>
     <p class="hint" id="creativesHint"></p>
+  </section>
+
+  <section class="panel" id="gruppenPanel" hidden>
+    <div class="section-heading">
+      <h2 class="section-title">Was funktioniert<span class="kw-tag" id="gruppenZeit"></span></h2>
+    </div>
+    <div class="gruppen" id="gruppenInhalt"></div>
+    <p class="hint">Alle Anzeigen der letzten 4 Wochen, zusammengefasst nach Format, Machart und Kaufgrund. Sortiert nach Kosten pro Kauf, nur Gruppen mit genug Ausgaben für ein Urteil.</p>
   </section>
 
 </div>
@@ -1231,10 +1251,22 @@
   });
 
   var AMPEL_TEXT = { gut: "Im Ziel", mittel: "Knapp am Ziel", aus: "Über Ziel" };
-  function renderCreatives(cr){
+  var CR = null, CR_MODUS = "beste";
+  function vsAvg(v, avg, kurz){
+    if (!v) return "–";
+    var k = "";
+    if (avg){ if (v >= avg * 1.1) k = "vs-gut"; else if (v <= avg * 0.9) k = "vs-schlecht"; }
+    return '<span class="' + k + '">' + pct(v) + '</span>' + (avg ? '<small>Ø ' + pct(avg) + '</small>' : '');
+  }
+  function renderCreatives(){
+    var cr = CR;
     if (!cr || !cr.ads || !cr.ads.length) return;
+    var avg = cr.durchschnitt || {};
+    var byId = {}; cr.ads.forEach(function(a){ byId[a.ad_id] = a; });
+    var ids = (CR_MODUS === "beste" ? cr.beste : cr.groesste) || cr.ads.map(function(a){ return a.ad_id; });
     document.getElementById("creativesKw").textContent = cr.kw + " · " + fmtDate(cr.von) + "–" + fmtDate(cr.bis);
-    document.getElementById("creativeGrid").innerHTML = cr.ads.map(function(a){
+    document.getElementById("creativeGrid").innerHTML = ids.map(function(id){
+      var a = byId[id]; if (!a) return "";
       var k = a.purchases ? ampelKlasse({id:"cpa"}, a.cpa) : "aus";
       var badge = '<span class="badge ampel ' + k + '">' + (a.purchases ? AMPEL_TEXT[k] : "Noch kein Kauf") + '</span>';
       var media = a.video
@@ -1247,23 +1279,54 @@
         + '<dt>' + (TARGETS && TARGETS.kennzahl ? esc(TARGETS.kennzahl) : "ROAS") + '</dt><dd>' + fmt("x2", a.roas) + '</dd>'
         + '<dt>Käufe</dt><dd>' + fmt("int", a.purchases) + '</dd>'
         + '<dt>Spend</dt><dd>' + fmt("cur0", a.spend) + '</dd>'
-        + (a.hook_rate ? '<dt>Hook-Rate</dt><dd>' + pct(a.hook_rate) + '</dd>' : '')
-        + '<dt>CTR</dt><dd>' + pct(a.ctr) + '</dd></dl></div></div>';
+        + (a.hook_rate ? '<dt>Hook-Rate</dt><dd>' + vsAvg(a.hook_rate, avg.hook_rate) + '</dd>' : '')
+        + (a.hold_rate ? '<dt>Hold-Rate</dt><dd>' + vsAvg(a.hold_rate, avg.hold_rate) + '</dd>' : '')
+        + '<dt>CTR</dt><dd>' + vsAvg(a.ctr, avg.ctr) + '</dd>'
+        + '<dt>WK-Rate</dt><dd>' + vsAvg(a.atc_rate, avg.atc_rate) + '</dd></dl></div></div>';
     }).join("");
     var z = TARGETS && TARGETS.ziel_cac ? fmt("cur0", TARGETS.ziel_cac) : "dem Ziel";
-    document.getElementById("creativesHint").textContent = "Ausgewählt nach Ziel: zuerst die Anzeigen mit den niedrigsten Kosten pro Kauf (Ziel ≤ " + z
-      + ", nur Anzeigen mit genug Ausgaben für ein Urteil), danach die mit den höchsten Ausgaben. Ampel: grün im Ziel, gelb bis 15 % darüber, rot darüber.";
+    document.getElementById("creativesHint").textContent = (CR_MODUS === "beste"
+      ? "Beste nach Ziel: zuerst die niedrigsten Kosten pro Kauf (Ziel ≤ " + z + ", nur Anzeigen mit genug Ausgaben für ein Urteil), danach die höchsten Ausgaben."
+      : "Die fünf Anzeigen mit den höchsten Ausgaben der Woche.")
+      + " Ampel oben: Kosten pro Kauf gegen das Ziel (grün im Ziel, gelb bis 15 % darüber, rot darüber). Hook-, Hold-Rate, CTR und WK-Rate gegen den Account-Durchschnitt der Woche (grün = mind. 10 % besser, rot = mind. 10 % schlechter). Hold-Rate = Anteil der Video-Starts, die bis zum Ende bzw. 15 Sekunden schauen.";
     document.getElementById("creativesPanel").hidden = false;
   }
+  function setModus(m){
+    CR_MODUS = m;
+    document.getElementById("crBesteBtn").classList.toggle("is-active", m === "beste");
+    document.getElementById("crSpendBtn").classList.toggle("is-active", m === "spend");
+    renderCreatives();
+  }
+  document.getElementById("crBesteBtn").addEventListener("click", function(){ setModus("beste"); });
+  document.getElementById("crSpendBtn").addEventListener("click", function(){ setModus("spend"); });
 
-  Promise.all([getJson("data/targets.json"), getJson("data/creatives.json")]).then(function(res){
+  function renderGruppen(g){
+    if (!g || !g.gruppen) return;
+    var html = Object.keys(g.gruppen).map(function(dim){
+      var zeilen = g.gruppen[dim]; if (!zeilen.length) return "";
+      return '<div class="gruppe"><h3>' + esc(dim) + '</h3>' + zeilen.map(function(x){
+        var k = x.purchases ? ampelKlasse({id:"cpa"}, x.cpa) : "aus";
+        return '<div class="g-zeile"><div class="g-name">' + esc(x.name) + '<small>' + x.anzeigen + ' Anzeigen · ' + x.purchases + ' Käufe</small></div>'
+          + '<div class="g-spend">' + fmt("cur0", x.spend) + '</div>'
+          + '<span class="badge ' + k + '">' + (x.cpa ? fmt("cur2", x.cpa) + " / Kauf" : "kein Kauf") + '</span></div>';
+      }).join("") + '</div>';
+    }).join("");
+    if (!html) return;
+    document.getElementById("gruppenZeit").textContent = fmtDate(g.von) + "–" + fmtDate(g.bis);
+    document.getElementById("gruppenInhalt").innerHTML = html;
+    document.getElementById("gruppenPanel").hidden = false;
+  }
+
+  Promise.all([getJson("data/targets.json"), getJson("data/creatives.json"), getJson("data/gruppen.json")]).then(function(res){
     if (res[0]){
       TARGETS = res[0];
       renderAll();
       campaignWeeklyPicker.apply();
       campaignMonthlyPicker.apply();
     }
-    renderCreatives(res[1]);
+    CR = res[1];
+    renderCreatives();
+    renderGruppen(res[2]);
   });
 })();
 </script>
