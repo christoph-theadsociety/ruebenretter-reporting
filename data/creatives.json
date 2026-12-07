@@ -2,6 +2,12 @@
   "kw": "KW49",
   "von": "2026-11-30",
   "bis": "2026-12-06",
+  "durchschnitt": {
+    "ctr": 1.73,
+    "atc_rate": 12.43,
+    "hook_rate": 35.35,
+    "hold_rate": 21.56
+  },
   "ads": [
     {
       "ad_id": "52572181059994",
@@ -17,7 +23,9 @@
       "roas": 1.222,
       "cpa": 23.36,
       "ctr": 1.252,
-      "hook_rate": null
+      "atc_rate": 48.39,
+      "hook_rate": null,
+      "hold_rate": null
     },
     {
       "ad_id": "52572181106994",
@@ -33,7 +41,9 @@
       "roas": 0.85,
       "cpa": 34.87,
       "ctr": 1.342,
-      "hook_rate": null
+      "atc_rate": 13.39,
+      "hook_rate": null,
+      "hold_rate": null
     },
     {
       "ad_id": "52561967488194",
@@ -49,7 +59,9 @@
       "roas": 0.652,
       "cpa": 41.39,
       "ctr": 1.934,
-      "hook_rate": 43.65
+      "atc_rate": 6.74,
+      "hook_rate": 43.65,
+      "hold_rate": 13.54
     },
     {
       "ad_id": "52569881564594",
@@ -65,7 +77,9 @@
       "roas": 0.578,
       "cpa": 44.26,
       "ctr": 2.11,
-      "hook_rate": 46.29
+      "atc_rate": 5.71,
+      "hook_rate": 46.29,
+      "hold_rate": 16.28
     },
     {
       "ad_id": "52561967483594",
@@ -81,7 +95,59 @@
       "roas": 0.607,
       "cpa": 44.44,
       "ctr": 2.508,
-      "hook_rate": 24.76
+      "atc_rate": 3.88,
+      "hook_rate": 24.76,
+      "hold_rate": 21.73
+    },
+    {
+      "ad_id": "52566667921194",
+      "name": "KW44_Video_UGC_Mix_Mix_Mix_V1",
+      "kampagne": "TAS - Scaling - APSC CBO",
+      "ueberschrift": "Frisch. Regional. Gerettet. 💚",
+      "bild": "data/media/52566667921194.jpg",
+      "video": "data/media/52566667921194.mp4",
+      "spend": 75.72,
+      "anteil": 12.5,
+      "purchases": 1,
+      "revenue": 26.98,
+      "roas": 0.356,
+      "cpa": 75.72,
+      "ctr": 2.373,
+      "atc_rate": 7.93,
+      "hook_rate": 38.04,
+      "hold_rate": 27.46
+    },
+    {
+      "ad_id": "52569881808194",
+      "name": "KW47_Clementinen_Image_Angebot_Aktion_Mix_Product_V1",
+      "kampagne": "TAS - Aktionen - APSC ABO",
+      "ueberschrift": "Ab 22,99 € + Versand",
+      "bild": "data/media/52569881808194.jpg",
+      "video": null,
+      "spend": 54.08,
+      "anteil": 8.9,
+      "purchases": 0,
+      "revenue": 0.0,
+      "roas": 0.0,
+      "cpa": 0.0,
+      "ctr": 0.855,
+      "atc_rate": 0.0,
+      "hook_rate": null,
+      "hold_rate": null
     }
+  ],
+  "beste": [
+    "52572181059994",
+    "52572181106994",
+    "52561967488194",
+    "52569881564594",
+    "52561967483594"
+  ],
+  "groesste": [
+    "52572181106994",
+    "52566667921194",
+    "52569881808194",
+    "52572181059994",
+    "52561967483594"
   ]
 }
