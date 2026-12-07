@@ -167,26 +167,33 @@
   .view-toggle-center{ display:flex; justify-content:center; gap:8px; margin-top:18px; padding-top:14px; }
 
   .ziel{ display:block; font:500 10px/1.3 var(--font-body); color:var(--ink-muted); margin-top:2px; }
-  .kommentar p{ font:15px/1.6 var(--font-body); color:var(--ink-2); margin:0 0 10px; }
-  .kommentar p:last-child{ margin-bottom:0; }
   .kw-tag{ font:600 12px/1 var(--font-body); color:var(--ink-muted); text-transform:none; letter-spacing:0; margin-left:8px; }
-  .creative-grid{ display:grid; grid-template-columns:repeat(auto-fill,minmax(170px,1fr)); gap:14px; }
-  .creative-card{ border:1.5px solid var(--grid); border-radius:10px; overflow:hidden; background:var(--surface); display:flex; flex-direction:column; }
-  .creative-card img{ width:100%; aspect-ratio:1/1; object-fit:cover; background:var(--surface-2); display:block; }
-  .creative-card .cc-body{ padding:10px 12px 12px; display:flex; flex-direction:column; gap:6px; }
+  .kommentar ul{ margin:0; padding:0; list-style:none; display:flex; flex-direction:column; gap:8px; }
+  .kommentar li{ font:15px/1.45 var(--font-body); color:var(--ink-2); padding-left:22px; position:relative; }
+  .kommentar li:before{ content:""; position:absolute; left:4px; top:7px; width:9px; height:9px; border-radius:50%; background:var(--accent); }
+  .funnel{ display:grid; grid-template-columns:repeat(4,1fr); gap:0; align-items:stretch; }
+  .funnel-step{ padding:14px 16px; border:1.5px solid var(--grid); border-right:none; background:var(--surface); }
+  .funnel-step:first-child{ border-radius:10px 0 0 10px; } .funnel-step:last-child{ border-right:1.5px solid var(--grid); border-radius:0 10px 10px 0; }
+  .funnel-step .f-label{ font:700 11px/1.2 var(--font-body); text-transform:uppercase; letter-spacing:.06em; color:var(--ink-muted); }
+  .funnel-step .f-wert{ font:800 26px/1.2 var(--font-display); color:var(--ink); margin:6px 0 2px; font-variant-numeric:tabular-nums; }
+  .funnel-step .f-rate{ font:600 13px/1.4 var(--font-body); color:var(--ink-2); }
+  .funnel-step .f-vor{ font:500 11px/1.4 var(--font-body); color:var(--ink-muted); }
+  .delta-up{ color:#2e7d4f; } .delta-down{ color:#c0392b; }
+  .creative-grid{ display:grid; grid-template-columns:repeat(auto-fill,minmax(180px,1fr)); gap:16px; }
+  .creative-card{ border:1.5px solid var(--grid); border-radius:12px; overflow:hidden; background:var(--surface); display:flex; flex-direction:column; }
+  .creative-media{ position:relative; width:100%; aspect-ratio:9/16; background:#111; }
+  .creative-media img, .creative-media video{ position:absolute; inset:0; width:100%; height:100%; object-fit:cover; display:block; }
+  .creative-media .ampel{ position:absolute; top:8px; left:8px; z-index:2; }
+  .creative-card .cc-body{ padding:10px 12px 12px; display:flex; flex-direction:column; gap:4px; }
   .creative-card .cc-title{ font:700 13px/1.3 var(--font-body); color:var(--ink); }
   .creative-card .cc-name{ font:500 10px/1.3 var(--font-body); color:var(--ink-muted); word-break:break-all; }
-  .creative-card dl{ display:grid; grid-template-columns:auto auto; gap:2px 10px; margin:4px 0 0; font:12px/1.4 var(--font-body); }
+  .creative-card dl{ display:grid; grid-template-columns:auto auto; gap:2px 10px; margin:6px 0 0; font:12px/1.4 var(--font-body); }
   .creative-card dt{ color:var(--ink-muted); }
   .creative-card dd{ margin:0; text-align:right; font-weight:600; font-variant-numeric:tabular-nums; }
-  .badge{ display:inline-block; padding:2px 8px; border-radius:999px; font:600 11px/1.5 var(--font-body); background:var(--surface-2); color:var(--ink-2); white-space:nowrap; }
+  .badge{ display:inline-block; padding:3px 9px; border-radius:999px; font:700 11px/1.4 var(--font-body); background:var(--surface-2); color:#000; white-space:nowrap; box-shadow:0 1px 3px rgba(0,0,0,.25); }
   .badge.gut{ background:rgb(173,209,177); } .badge.mittel{ background:rgb(246,226,160); } .badge.aus{ background:rgb(232,175,170); }
-  .tests-table{ width:100%; border-collapse:collapse; font:13px/1.4 var(--font-body); }
-  .tests-table th{ text-align:left; font:700 11px/1.2 var(--font-body); text-transform:uppercase; letter-spacing:.06em; color:var(--ink-muted); padding:8px 10px; border-bottom:1.5px solid var(--grid); }
-  .tests-table td{ padding:8px 10px; border-bottom:1px solid var(--grid); vertical-align:top; text-align:left !important; }
-  .tests-table td.num, .tests-table th.num{ text-align:right !important; font-variant-numeric:tabular-nums; }
-  .sub-title{ font:700 13px/1.2 var(--font-display); text-transform:uppercase; letter-spacing:.04em; margin:24px 0 12px; color:var(--ink); }
-  .hint{ font:12px/1.5 var(--font-body); color:var(--ink-muted); margin:10px 0 0; }
+  .hint{ font:12px/1.5 var(--font-body); color:var(--ink-muted); margin:12px 0 0; }
+  @media (max-width:700px){ .funnel{ grid-template-columns:1fr 1fr; } .funnel-step{ border-right:1.5px solid var(--grid); border-radius:0 !important; } }
 </style>
 </head>
 <body>
@@ -268,6 +275,15 @@
     <p class="attribution-note">Die Kampagne „TAS – Recruiting" ist in dieser Auswertung nicht enthalten, da sie keine Performance-Kennzahlen abbildet und die Zahlen sonst verfälschen würde.</p>
   </section>
 
+
+  <section class="panel" id="funnelPanel" hidden>
+    <div class="section-heading">
+      <h2 class="section-title">Funnel<span class="kw-tag" id="funnelKw"></span></h2>
+    </div>
+    <div class="funnel" id="funnelSteps"></div>
+    <p class="hint">Von Link-Klick bis Kauf in der letzten vollen Woche, in Klammern die Vorwoche. Quelle: Meta-Pixel, 7-Tage-Klick.</p>
+  </section>
+
   <section class="panel">
     <div class="section-heading">
       <h2 class="section-title">Kampagnen-Performance</h2>
@@ -334,14 +350,7 @@
       <h2 class="section-title">Top-Creatives<span class="kw-tag" id="creativesKw"></span></h2>
     </div>
     <div class="creative-grid" id="creativeGrid"></div>
-    <p class="hint">Die fünf Anzeigen mit den höchsten Ausgaben in der letzten vollen Woche.</p>
-    <div id="testsBlock" hidden>
-      <h3 class="sub-title">Konzepte &amp; Tests der letzten 6 Wochen</h3>
-      <div class="table-scroll"><table class="tests-table">
-        <thead><tr><th>Start</th><th>Thema</th><th>Format</th><th class="num">Anzeigen</th><th class="num">Spend</th><th class="num">Käufe</th><th class="num">Kosten pro Kauf</th><th>Ergebnis</th></tr></thead>
-        <tbody id="testsRows"></tbody>
-      </table></div>
-    </div>
+    <p class="hint" id="creativesHint"></p>
   </section>
 
 </div>
@@ -356,12 +365,6 @@
     { id:"roas",        label:"ROAS",             key:"roas",              fmt:"x2",   better:"up"   },
     { id:"purchases",   label:"Käufe",            key:"purchases",         fmt:"int",  better:"up"   },
     { id:"cpa",         label:"Kosten pro Kauf",  key:"cost_per_purchase", fmt:"cur2", better:"down" },
-    { id:"atc",          label:"Warenkörbe",       key:"add_to_cart",       fmt:"int",  better:"up"   },
-    { id:"costAtc",      label:"Kosten pro WK",    key:"cost_per_atc",      fmt:"cur2", better:"down" },
-    { id:"checkouts",    label:"Checkouts",        key:"initiate_checkout", fmt:"int",  better:"up"   },
-    { id:"atcRate",      label:"WK-Rate (Klick → WK)", key:"atc_rate",      fmt:"pct1", better:"up"   },
-    { id:"checkoutRate", label:"Checkout-Rate (WK → Checkout)", key:"checkout_rate", fmt:"pct1", better:"up" },
-    { id:"purchaseRate", label:"Kaufrate (Checkout → Kauf)", key:"purchase_rate", fmt:"pct1", better:"up" },
     { id:"linkClicks",  label:"Link-Klicks",      key:"link_clicks",       fmt:"int",  better:"up"   },
     { id:"cpc",         label:"CPC",              key:"cpc",               fmt:"cur2", better:"down" },
     { id:"ctr",         label:"CTR",              key:"ctr",               fmt:"pct1", better:"up"   },
@@ -431,12 +434,6 @@
       case "cvr": return totalLinkClicks ? (totalPurchases/totalLinkClicks)*100 : 0;
       case "impressions": return totalImpr;
       case "cpm": return totalImpr ? (totalSpend/totalImpr)*1000 : 0;
-      case "atc": return sum(weeks,"add_to_cart");
-      case "costAtc": var a = sum(weeks,"add_to_cart"); return a ? totalSpend/a : 0;
-      case "checkouts": return sum(weeks,"initiate_checkout");
-      case "atcRate": return totalLinkClicks ? sum(weeks,"add_to_cart")/totalLinkClicks*100 : 0;
-      case "checkoutRate": var a2 = sum(weeks,"add_to_cart"); return a2 ? sum(weeks,"initiate_checkout")/a2*100 : 0;
-      case "purchaseRate": var ic = sum(weeks,"initiate_checkout"); return ic ? totalPurchases/ic*100 : 0;
     }
   }
 
@@ -533,13 +530,17 @@
     if (m.id === "roas" && TARGETS.ziel_roas) return { v: TARGETS.ziel_roas, better: "up", fmt: "x2" };
     return null;
   }
-  function targetStyle(m, v){
+  function ampelKlasse(m, v){
     var t = targetFor(m);
     if (!t || v === undefined || v === null || isNaN(v) || (m.id === "cpa" && !v)) return "";
     var ok = t.better === "down" ? v <= t.v : v >= t.v;
     var knapp = t.better === "down" ? v <= t.v * 1.15 : v >= t.v * 0.85;
-    var bg = ok ? "173,209,177" : (knapp ? "246,226,160" : "232,175,170");
-    return ' style="background-color:rgb(' + bg + ');color:#000000;font-weight:700;"';
+    return ok ? "gut" : (knapp ? "mittel" : "aus");
+  }
+  var AMPEL_RGB = { gut: "173,209,177", mittel: "246,226,160", aus: "232,175,170" };
+  function targetStyle(m, v){
+    var k = ampelKlasse(m, v);
+    return k ? ' style="background-color:rgb(' + AMPEL_RGB[k] + ');color:#000000;font-weight:700;"' : "";
   }
   function metricLabel(m){
     var t = targetFor(m);
@@ -574,7 +575,7 @@
       var rowHtml = '<td class="metric-name">' + metricLabel(m) + '</td>';
       rowHtml += '<td class="total"' + targetStyle(m, total) + '>' + fmt(m.fmt, total) + '</td>';
       rowHtml += '<td class="avg">' + fmt(m.fmt, avg) + '</td>';
-      rowHtml += '<td class="spark-cell agg-last">' + sparkline(series.map(function(x){ return (x === undefined || x === null || isNaN(x)) ? 0 : x; })) + '</td>';
+      rowHtml += '<td class="spark-cell agg-last">' + sparkline(series) + '</td>';
       periods.forEach(function(p){
         var v = p[m.key];
         rowHtml += '<td' + (targetStyle(m, v) || cellStyle(stops, v, series, m.better)) + '>' + fmt(m.fmt, v) + '</td>';
@@ -1190,62 +1191,79 @@
     campaignMonthlyPicker.apply();
   });
 
-  // ---- Zusatzdaten: Ziele, Kommentar, Creatives, Tests ----
+  // ---- Zusatzdaten: Ziele, Kommentar, Funnel, Creatives ----
   function esc(s){ return String(s == null ? "" : s).replace(/[&<>"]/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]; }); }
   function getJson(p){ return fetch(p, {cache:"no-store"}).then(function(r){ return r.ok ? r.json() : null; }).catch(function(){ return null; }); }
-
-  getJson("data/targets.json").then(function(t){
-    if (!t) return;
-    TARGETS = t;
-    renderAll();
-    campaignWeeklyPicker.apply();
-    campaignMonthlyPicker.apply();
-  });
+  function pct(v){ return (v === undefined || v === null || isNaN(v)) ? "–" : nfPct2.format(v).replace(/,(\d)\d$/, ",$1") + " %"; }
 
   getJson("data/kommentar.json").then(function(k){
     if (!k || !k.text) return;
     document.getElementById("kommentarKw").textContent = k.kw + " · " + fmtDate(k.von) + "–" + fmtDate(k.bis);
-    document.getElementById("kommentarText").innerHTML = k.text.split(/\n\s*\n/).map(function(p){ return "<p>" + esc(p.trim()) + "</p>"; }).join("");
+    var punkte = k.text.split(/\n+/).map(function(z){ return z.replace(/^[-•*]\s*/, "").trim(); }).filter(Boolean).slice(0, 3);
+    document.getElementById("kommentarText").innerHTML = "<ul>" + punkte.map(function(p){ return "<li>" + esc(p) + "</li>"; }).join("") + "</ul>";
     document.getElementById("kommentarPanel").hidden = false;
   });
 
-  function badgeClass(txt){
-    if (/Gewinner/.test(txt)) return "gut";
-    if (/weiterentwickelt|Läuft/.test(txt)) return "mittel";
-    if (/Beendet/.test(txt)) return "aus";
-    return "";
+  getJson("data/weeks.json").then(function(weeks){
+    if (!weeks || weeks.length < 2) return;
+    weeks = weeks.slice().sort(function(a,b){ return a.date_start < b.date_start ? -1 : 1; });
+    var w = weeks[weeks.length-1], v = weeks[weeks.length-2];
+    if (w.add_to_cart === undefined) return;
+    function delta(a, b){
+      if (!b) return "";
+      var d = (a - b) / b * 100;
+      return ' <span class="' + (d >= 0 ? "delta-up" : "delta-down") + '">' + (d >= 0 ? "▲ " : "▼ ") + Math.abs(d).toFixed(0) + " %</span>";
+    }
+    var schritte = [
+      { l:"Link-Klicks", a:w.link_clicks, b:v.link_clicks, r:null, rv:null, rl:"" },
+      { l:"Warenkörbe", a:w.add_to_cart, b:v.add_to_cart, r:w.atc_rate, rv:v.atc_rate, rl:"der Klicks" },
+      { l:"Checkouts", a:w.initiate_checkout, b:v.initiate_checkout, r:w.checkout_rate, rv:v.checkout_rate, rl:"der Warenkörbe" },
+      { l:"Käufe", a:w.purchases, b:v.purchases, r:w.purchase_rate, rv:v.purchase_rate, rl:"der Checkouts" }
+    ];
+    document.getElementById("funnelKw").textContent = w.week + " · " + fmtDate(w.date_start) + "–" + fmtDate(w.date_stop);
+    document.getElementById("funnelSteps").innerHTML = schritte.map(function(s){
+      return '<div class="funnel-step"><div class="f-label">' + s.l + '</div>'
+        + '<div class="f-wert">' + fmt("int", s.a) + '</div>'
+        + (s.r === null ? '<div class="f-rate">&nbsp;</div>' : '<div class="f-rate">' + pct(s.r) + ' ' + s.rl + delta(s.r, s.rv) + '</div>')
+        + '<div class="f-vor">Vorwoche ' + fmt("int", s.b) + (s.rv === null ? '' : ' · ' + pct(s.rv)) + '</div></div>';
+    }).join("");
+    document.getElementById("funnelPanel").hidden = false;
+  });
+
+  var AMPEL_TEXT = { gut: "Im Ziel", mittel: "Knapp am Ziel", aus: "Über Ziel" };
+  function renderCreatives(cr){
+    if (!cr || !cr.ads || !cr.ads.length) return;
+    document.getElementById("creativesKw").textContent = cr.kw + " · " + fmtDate(cr.von) + "–" + fmtDate(cr.bis);
+    document.getElementById("creativeGrid").innerHTML = cr.ads.map(function(a){
+      var k = a.purchases ? ampelKlasse({id:"cpa"}, a.cpa) : "aus";
+      var badge = '<span class="badge ampel ' + k + '">' + (a.purchases ? AMPEL_TEXT[k] : "Noch kein Kauf") + '</span>';
+      var media = a.video
+        ? '<video src="' + esc(a.video) + '" poster="' + esc(a.bild || "") + '" controls muted playsinline preload="none"></video>'
+        : (a.bild ? '<img loading="lazy" src="' + esc(a.bild) + '" alt="">' : '');
+      return '<div class="creative-card"><div class="creative-media">' + badge + media + '</div>'
+        + '<div class="cc-body"><div class="cc-title">' + esc(a.ueberschrift || a.name) + '</div>'
+        + '<div class="cc-name">' + esc(a.name) + '</div>'
+        + '<dl><dt>Kosten/Kauf</dt><dd>' + (a.purchases ? fmt("cur2", a.cpa) : "–") + '</dd>'
+        + '<dt>' + (TARGETS && TARGETS.kennzahl ? esc(TARGETS.kennzahl) : "ROAS") + '</dt><dd>' + fmt("x2", a.roas) + '</dd>'
+        + '<dt>Käufe</dt><dd>' + fmt("int", a.purchases) + '</dd>'
+        + '<dt>Spend</dt><dd>' + fmt("cur0", a.spend) + '</dd>'
+        + (a.hook_rate ? '<dt>Hook-Rate</dt><dd>' + pct(a.hook_rate) + '</dd>' : '')
+        + '<dt>CTR</dt><dd>' + pct(a.ctr) + '</dd></dl></div></div>';
+    }).join("");
+    var z = TARGETS && TARGETS.ziel_cac ? fmt("cur0", TARGETS.ziel_cac) : "dem Ziel";
+    document.getElementById("creativesHint").textContent = "Ausgewählt nach Ziel: zuerst die Anzeigen mit den niedrigsten Kosten pro Kauf (Ziel ≤ " + z
+      + ", nur Anzeigen mit genug Ausgaben für ein Urteil), danach die mit den höchsten Ausgaben. Ampel: grün im Ziel, gelb bis 15 % darüber, rot darüber.";
+    document.getElementById("creativesPanel").hidden = false;
   }
 
-  Promise.all([getJson("data/creatives.json"), getJson("data/tests.json")]).then(function(res){
-    var cr = res[0], ts = res[1], zeigen = false;
-    if (cr && cr.ads && cr.ads.length){
-      zeigen = true;
-      document.getElementById("creativesKw").textContent = cr.kw + " · " + fmtDate(cr.von) + "–" + fmtDate(cr.bis);
-      document.getElementById("creativeGrid").innerHTML = cr.ads.map(function(a){
-        var cpaStyle = targetStyle({id:"cpa"}, a.purchases ? a.cpa : null);
-        return '<div class="creative-card">'
-          + (a.bild ? '<img loading="lazy" src="' + esc(a.bild) + '" alt="">' : '<img alt="">')
-          + '<div class="cc-body"><div class="cc-title">' + esc(a.ueberschrift || a.name) + '</div>'
-          + '<div class="cc-name">' + esc(a.name) + '</div>'
-          + '<dl><dt>Spend</dt><dd>' + fmt("cur0", a.spend) + ' <span class="ziel" style="display:inline">(' + nfPct2.format(a.anteil).replace(/,\d+$/, "") + ' %)</span></dd>'
-          + '<dt>Käufe</dt><dd>' + fmt("int", a.purchases) + '</dd>'
-          + '<dt>Kosten/Kauf</dt><dd><span' + cpaStyle.replace(';font-weight:700;', ';padding:0 4px;border-radius:4px;') + '>' + (a.purchases ? fmt("cur2", a.cpa) : "–") + '</span></dd>'
-          + '<dt>' + (TARGETS && TARGETS.kennzahl ? esc(TARGETS.kennzahl) : "ROAS") + '</dt><dd>' + fmt("x2", a.roas) + '</dd>'
-          + '<dt>CTR</dt><dd>' + fmt("pct1", a.ctr) + '</dd></dl></div></div>';
-      }).join("");
+  Promise.all([getJson("data/targets.json"), getJson("data/creatives.json")]).then(function(res){
+    if (res[0]){
+      TARGETS = res[0];
+      renderAll();
+      campaignWeeklyPicker.apply();
+      campaignMonthlyPicker.apply();
     }
-    if (ts && ts.konzepte && ts.konzepte.length){
-      zeigen = true;
-      document.getElementById("testsRows").innerHTML = ts.konzepte.map(function(k){
-        return '<tr><td>KW' + esc(k.kw) + '<br><span class="ziel" style="display:inline">' + fmtDate(k.start) + '</span></td>'
-          + '<td>' + esc(k.thema) + '</td><td>' + esc(k.format) + '</td>'
-          + '<td class="num">' + k.anzeigen + '</td><td class="num">' + fmt("cur0", k.spend) + '</td>'
-          + '<td class="num">' + k.purchases + '</td><td class="num">' + (k.cpa ? fmt("cur2", k.cpa) : "–") + '</td>'
-          + '<td><span class="badge ' + badgeClass(k.ergebnis) + '">' + esc(k.ergebnis) + '</span></td></tr>';
-      }).join("");
-      document.getElementById("testsBlock").hidden = false;
-    }
-    document.getElementById("creativesPanel").hidden = !zeigen;
+    renderCreatives(res[1]);
   });
 })();
 </script>
