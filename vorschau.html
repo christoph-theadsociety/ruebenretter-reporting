@@ -183,8 +183,8 @@
   .badge.gut{ background:rgb(173,209,177); } .badge.mittel{ background:rgb(246,226,160); } .badge.aus{ background:rgb(232,175,170); }
   .tests-table{ width:100%; border-collapse:collapse; font:13px/1.4 var(--font-body); }
   .tests-table th{ text-align:left; font:700 11px/1.2 var(--font-body); text-transform:uppercase; letter-spacing:.06em; color:var(--ink-muted); padding:8px 10px; border-bottom:1.5px solid var(--grid); }
-  .tests-table td{ padding:8px 10px; border-bottom:1px solid var(--grid); vertical-align:top; }
-  .tests-table td.num{ text-align:right; font-variant-numeric:tabular-nums; }
+  .tests-table td{ padding:8px 10px; border-bottom:1px solid var(--grid); vertical-align:top; text-align:left !important; }
+  .tests-table td.num, .tests-table th.num{ text-align:right !important; font-variant-numeric:tabular-nums; }
   .sub-title{ font:700 13px/1.2 var(--font-display); text-transform:uppercase; letter-spacing:.04em; margin:24px 0 12px; color:var(--ink); }
   .hint{ font:12px/1.5 var(--font-body); color:var(--ink-muted); margin:10px 0 0; }
 </style>
@@ -574,7 +574,7 @@
       var rowHtml = '<td class="metric-name">' + metricLabel(m) + '</td>';
       rowHtml += '<td class="total"' + targetStyle(m, total) + '>' + fmt(m.fmt, total) + '</td>';
       rowHtml += '<td class="avg">' + fmt(m.fmt, avg) + '</td>';
-      rowHtml += '<td class="spark-cell agg-last">' + sparkline(series) + '</td>';
+      rowHtml += '<td class="spark-cell agg-last">' + sparkline(series.map(function(x){ return (x === undefined || x === null || isNaN(x)) ? 0 : x; })) + '</td>';
       periods.forEach(function(p){
         var v = p[m.key];
         rowHtml += '<td' + (targetStyle(m, v) || cellStyle(stops, v, series, m.better)) + '>' + fmt(m.fmt, v) + '</td>';
