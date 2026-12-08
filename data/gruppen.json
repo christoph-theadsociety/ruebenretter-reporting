@@ -5,40 +5,40 @@
     "Format": [
       {
         "name": "Bild",
-        "spend": 1437.31,
+        "spend": 1437.51,
         "purchases": 31,
         "revenue": 875.68,
         "anzeigen": 24,
-        "cpa": 46.36,
+        "cpa": 46.37,
         "roas": 0.609
       },
       {
         "name": "Video",
-        "spend": 1082.84,
+        "spend": 1083.6,
         "purchases": 23,
         "revenue": 641.62,
         "anzeigen": 10,
-        "cpa": 47.08,
-        "roas": 0.593
+        "cpa": 47.11,
+        "roas": 0.592
       }
     ],
     "Machart": [
       {
         "name": "UGC",
-        "spend": 1024.05,
+        "spend": 1024.81,
         "purchases": 23,
         "revenue": 641.62,
         "anzeigen": 8,
-        "cpa": 44.52,
-        "roas": 0.627
+        "cpa": 44.56,
+        "roas": 0.626
       },
       {
         "name": "Bold Claim",
-        "spend": 522.87,
+        "spend": 523.07,
         "purchases": 11,
         "revenue": 316.23,
         "anzeigen": 7,
-        "cpa": 47.53,
+        "cpa": 47.55,
         "roas": 0.605
       },
       {
@@ -63,12 +63,12 @@
     "Kaufgrund": [
       {
         "name": "Versandkostenfrei",
-        "spend": 292.43,
+        "spend": 292.63,
         "purchases": 9,
         "revenue": 264.56,
         "anzeigen": 3,
-        "cpa": 32.49,
-        "roas": 0.905
+        "cpa": 32.51,
+        "roas": 0.904
       },
       {
         "name": "Nachhaltig",
@@ -90,12 +90,12 @@
       },
       {
         "name": "Mix",
-        "spend": 462.54,
+        "spend": 463.3,
         "purchases": 11,
         "revenue": 321.11,
         "anzeigen": 1,
-        "cpa": 42.05,
-        "roas": 0.694
+        "cpa": 42.12,
+        "roas": 0.693
       },
       {
         "name": "Rabatt",
