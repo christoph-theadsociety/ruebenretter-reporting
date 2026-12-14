@@ -385,6 +385,8 @@
     { id:"roas",        label:"ROAS",             key:"roas",              fmt:"x2",   better:"up"   },
     { id:"purchases",   label:"Käufe",            key:"purchases",         fmt:"int",  better:"up"   },
     { id:"cpa",         label:"Kosten pro Kauf",  key:"cost_per_purchase", fmt:"cur2", better:"down" },
+    { id:"atc",         label:"Warenkörbe",       key:"add_to_cart",       fmt:"int",  better:"up"   },
+    { id:"cpatc",       label:"Kosten pro Warenkorb", key:"cost_per_atc",  fmt:"cur2", better:"down" },
     { id:"linkClicks",  label:"Link-Klicks",      key:"link_clicks",       fmt:"int",  better:"up"   },
     { id:"cpc",         label:"CPC",              key:"cpc",               fmt:"cur2", better:"down" },
     { id:"ctr",         label:"CTR",              key:"ctr",               fmt:"pct1", better:"up"   },
@@ -448,6 +450,8 @@
       case "roas": return totalSpend ? totalRevenue/totalSpend : 0;
       case "purchases": return totalPurchases;
       case "cpa": return totalPurchases ? totalSpend/totalPurchases : 0;
+      case "atc": return sum(weeks,"add_to_cart");
+      case "cpatc": var a = sum(weeks,"add_to_cart"); return a ? totalSpend/a : 0;
       case "linkClicks": return totalLinkClicks;
       case "cpc": return totalLinkClicks ? totalSpend/totalLinkClicks : 0;
       case "ctr": return totalImpr ? (totalLinkClicks/totalImpr)*100 : 0;
@@ -559,6 +563,9 @@
   }
   var AMPEL_RGB = { gut: "173,209,177", mittel: "246,226,160", aus: "232,175,170" };
   function targetStyle(m, v){
+    // Kosten pro Kauf 0 = kein Kauf, nicht „bester Wert“: neutral statt grün
+    var t0 = targetFor(m);
+    if (((t0 && t0.better === "down") || m.id === "cpatc") && !v) return ' style="background-color:transparent;color:var(--ink-muted);"';
     var k = ampelKlasse(m, v);
     return k ? ' style="background-color:rgb(' + AMPEL_RGB[k] + ');color:#000000;font-weight:700;"' : "";
   }
