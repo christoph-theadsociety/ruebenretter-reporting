@@ -289,7 +289,7 @@
       <h2 class="section-title">Funnel<span class="kw-tag" id="funnelKw"></span></h2>
     </div>
     <div class="funnel" id="funnelSteps"></div>
-    <p class="hint">Von Link-Klick bis Kauf in der letzten vollen Woche, in Klammern die Vorwoche. Quelle: Meta-Pixel, 7-Tage-Klick.</p>
+    <p class="hint" id="funnelHint">Von Link-Klick bis Kauf in der letzten vollen Woche, in Klammern die Vorwoche. Quelle: Meta-Pixel, 7-Tage-Klick.</p>
   </section>
 
   <section class="panel">
@@ -550,6 +550,7 @@
   var TARGETS = null;
   function targetFor(m){
     if (!TARGETS) return null;
+    if (TARGETS.ziele && TARGETS.ziele[m.id]) return TARGETS.ziele[m.id];  // Lead-Kunden (Pure)
     if (m.id === "cpa" && TARGETS.ziel_cac) return { v: TARGETS.ziel_cac, better: "down", fmt: "cur0" };
     if (m.id === "roas" && TARGETS.ziel_roas) return { v: TARGETS.ziel_roas, better: "up", fmt: "x2" };
     return null;
@@ -1231,11 +1232,13 @@
     document.getElementById("kommentarPanel").hidden = false;
   });
 
-  getJson("data/weeks.json").then(function(weeks){
+  Promise.all([getJson("data/weeks.json"), getJson("data/targets.json")]).then(function(res){
+    var weeks = res[0], T = res[1] || {};
+    if (weeks && !Array.isArray(weeks)) weeks = weeks.weeks;
     if (!weeks || weeks.length < 2) return;
     weeks = weeks.slice().sort(function(a,b){ return a.date_start < b.date_start ? -1 : 1; });
     var w = weeks[weeks.length-1], v = weeks[weeks.length-2];
-    if (w.add_to_cart === undefined) return;
+    if (!T.funnel && w.add_to_cart === undefined) return;
     function delta(a, b){
       if (!b) return "";
       var d = (a - b) / b * 100;
@@ -1247,6 +1250,17 @@
       { l:"Checkouts", a:w.initiate_checkout, b:v.initiate_checkout, r:w.checkout_rate, rv:v.checkout_rate, rl:"der Warenkörbe" },
       { l:"Käufe", a:w.purchases, b:v.purchases, r:w.purchase_rate, rv:v.purchase_rate, rl:"der Checkouts" }
     ];
+    if (T.funnel){  // Lead-Kunden (Pure, 14.12.2026): Schritte aus targets.json, Raten jeweils zum Vorschritt
+      schritte = T.funnel.map(function(f, i){
+        var p = i ? T.funnel[i-1] : null;
+        return { l:f.l, a:w[f.k] || 0, b:v[f.k] || 0,
+                 r: p ? (w[p.k] ? (w[f.k] || 0) / w[p.k] * 100 : 0) : null,
+                 rv: p ? (v[p.k] ? (v[f.k] || 0) / v[p.k] * 100 : 0) : null,
+                 rl: p ? "der " + p.l : "" };
+      });
+      document.getElementById("funnelHint").textContent = "Von Link-Klick bis " + T.funnel[T.funnel.length-1].l
+        + " in der letzten vollen Woche, darunter die Vorwoche. Quelle: Meta-Pixel.";
+    }
     document.getElementById("funnelKw").textContent = w.week + " · " + fmtDate(w.date_start) + "–" + fmtDate(w.date_stop);
     document.getElementById("funnelSteps").innerHTML = schritte.map(function(s){
       return '<div class="funnel-step"><div class="f-label">' + s.l + '</div>'
@@ -1258,6 +1272,8 @@
   });
 
   var AMPEL_TEXT = { gut: "Im Ziel", mittel: "Knapp am Ziel", aus: "Über Ziel" };
+  function E1(){ return (TARGETS && TARGETS.einheit) || "Kauf"; }     // Lead-Kunden: „Lead“
+  function E2(){ return (TARGETS && TARGETS.einheit_plural) || "Käufe"; }
   var CR = null, CR_MODUS = "beste";
   function vsAvg(v, avg, kurz){
     if (!v) return "–";
@@ -1275,27 +1291,27 @@
     document.getElementById("creativeGrid").innerHTML = ids.map(function(id){
       var a = byId[id]; if (!a) return "";
       var k = a.purchases ? ampelKlasse({id:"cpa"}, a.cpa) : "aus";
-      var badge = '<span class="badge ampel ' + k + '">' + (a.purchases ? AMPEL_TEXT[k] : "Noch kein Kauf") + '</span>';
+      var badge = '<span class="badge ampel ' + k + '">' + (a.purchases ? AMPEL_TEXT[k] : "Noch kein " + E1()) + '</span>';
       var media = a.video
         ? '<video src="' + esc(a.video) + '" poster="' + esc(a.bild || "") + '" controls muted playsinline preload="none"></video>'
         : (a.bild ? '<img loading="lazy" src="' + esc(a.bild) + '" alt="">' : '');
       return '<div class="creative-card"><div class="creative-media">' + badge + media + '</div>'
         + '<div class="cc-body"><div class="cc-title">' + esc(a.ueberschrift || a.name) + '</div>'
         + '<div class="cc-name">' + esc(a.name) + '</div>'
-        + '<dl><dt>Kosten/Kauf</dt><dd>' + (a.purchases ? fmt("cur2", a.cpa) : "–") + '</dd>'
-        + '<dt>' + (TARGETS && TARGETS.kennzahl ? esc(TARGETS.kennzahl) : "ROAS") + '</dt><dd>' + fmt("x2", a.roas) + '</dd>'
-        + '<dt>Käufe</dt><dd>' + fmt("int", a.purchases) + '</dd>'
+        + '<dl><dt>Kosten/' + E1() + '</dt><dd>' + (a.purchases ? fmt("cur2", a.cpa) : "–") + '</dd>'
+        + (TARGETS && TARGETS.kennzahl === "" ? '' : '<dt>' + (TARGETS && TARGETS.kennzahl ? esc(TARGETS.kennzahl) : "ROAS") + '</dt><dd>' + fmt("x2", a.roas) + '</dd>')
+        + '<dt>' + E2() + '</dt><dd>' + fmt("int", a.purchases) + '</dd>'
         + '<dt>Spend</dt><dd>' + fmt("cur0", a.spend) + '</dd>'
         + (a.hook_rate ? '<dt>Hook-Rate</dt><dd>' + vsAvg(a.hook_rate, avg.hook_rate) + '</dd>' : '')
         + (a.hold_rate ? '<dt>Hold-Rate</dt><dd>' + vsAvg(a.hold_rate, avg.hold_rate) + '</dd>' : '')
         + '<dt>CTR</dt><dd>' + vsAvg(a.ctr, avg.ctr) + '</dd>'
-        + '<dt>WK-Rate</dt><dd>' + vsAvg(a.atc_rate, avg.atc_rate) + '</dd></dl></div></div>';
+        + (avg.atc_rate ? '<dt>WK-Rate</dt><dd>' + vsAvg(a.atc_rate, avg.atc_rate) + '</dd>' : '') + '</dl></div></div>';
     }).join("");
     var z = TARGETS && TARGETS.ziel_cac ? fmt("cur0", TARGETS.ziel_cac) : "dem Ziel";
     document.getElementById("creativesHint").textContent = (CR_MODUS === "beste"
-      ? "Beste nach Ziel: zuerst die niedrigsten Kosten pro Kauf (Ziel ≤ " + z + ", nur Anzeigen mit genug Ausgaben für ein Urteil), danach die höchsten Ausgaben."
+      ? "Beste nach Ziel: zuerst die niedrigsten Kosten pro " + E1() + " (Ziel ≤ " + z + ", nur Anzeigen mit genug Ausgaben für ein Urteil), danach die höchsten Ausgaben."
       : "Die fünf Anzeigen mit den höchsten Ausgaben der Woche.")
-      + " Ampel oben: Kosten pro Kauf gegen das Ziel (grün im Ziel, gelb bis 15 % darüber, rot darüber). Hook-, Hold-Rate, CTR und WK-Rate gegen den Account-Durchschnitt der Woche (grün = mind. 10 % besser, rot = mind. 10 % schlechter). Hold-Rate = Anteil der Video-Starts, die bis zum Ende bzw. 15 Sekunden schauen.";
+      + " Ampel oben: Kosten pro " + E1() + " gegen das Ziel (grün im Ziel, gelb bis 15 % darüber, rot darüber). Hook-, Hold-Rate, CTR" + (CR && CR.durchschnitt && CR.durchschnitt.atc_rate ? " und WK-Rate" : "") + " gegen den Account-Durchschnitt der Woche (grün = mind. 10 % besser, rot = mind. 10 % schlechter). Hold-Rate = Anteil der Video-Starts, die bis zum Ende bzw. 15 Sekunden schauen.";
     document.getElementById("creativesPanel").hidden = false;
   }
   function setModus(m){
@@ -1313,9 +1329,9 @@
       var zeilen = g.gruppen[dim]; if (!zeilen.length) return "";
       return '<div class="gruppe"><h3>' + esc(dim) + '</h3>' + zeilen.map(function(x){
         var k = x.purchases ? ampelKlasse({id:"cpa"}, x.cpa) : "aus";
-        return '<div class="g-zeile"><div class="g-name">' + esc(x.name) + '<small>' + x.anzeigen + ' Anzeigen · ' + x.purchases + ' Käufe</small></div>'
+        return '<div class="g-zeile"><div class="g-name">' + esc(x.name) + '<small>' + x.anzeigen + ' Anzeigen · ' + x.purchases + ' ' + E2() + '</small></div>'
           + '<div class="g-spend">' + fmt("cur0", x.spend) + '</div>'
-          + '<span class="badge ' + k + '">' + (x.cpa ? fmt("cur2", x.cpa) + " / Kauf" : "kein Kauf") + '</span></div>';
+          + '<span class="badge ' + k + '">' + (x.cpa ? fmt("cur2", x.cpa) + " / " + E1() : "kein " + E1()) + '</span></div>';
       }).join("") + '</div>';
     }).join("");
     if (!html) return;
