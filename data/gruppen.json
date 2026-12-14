@@ -1,74 +1,92 @@
 {
-  "von": "2026-11-09",
-  "bis": "2026-12-06",
+  "von": "2026-11-16",
+  "bis": "2026-12-13",
   "gruppen": {
     "Format": [
       {
         "name": "Bild",
-        "spend": 1437.51,
-        "purchases": 31,
-        "revenue": 875.68,
-        "anzeigen": 24,
-        "cpa": 46.37,
-        "roas": 0.609
+        "spend": 1506.8,
+        "purchases": 36,
+        "revenue": 1008.6,
+        "anzeigen": 17,
+        "cpa": 41.86,
+        "roas": 0.669
       },
       {
         "name": "Video",
-        "spend": 1083.6,
-        "purchases": 23,
-        "revenue": 641.62,
-        "anzeigen": 10,
-        "cpa": 47.11,
-        "roas": 0.592
+        "spend": 1394.13,
+        "purchases": 31,
+        "revenue": 851.78,
+        "anzeigen": 15,
+        "cpa": 44.97,
+        "roas": 0.611
       }
     ],
     "Machart": [
       {
-        "name": "UGC",
-        "spend": 1024.81,
-        "purchases": 23,
-        "revenue": 641.62,
-        "anzeigen": 8,
-        "cpa": 44.56,
-        "roas": 0.626
-      },
-      {
-        "name": "Bold Claim",
-        "spend": 523.07,
-        "purchases": 11,
-        "revenue": 316.23,
-        "anzeigen": 7,
-        "cpa": 47.55,
-        "roas": 0.605
+        "name": "Founder",
+        "spend": 320.58,
+        "purchases": 12,
+        "revenue": 339.21,
+        "anzeigen": 3,
+        "cpa": 26.71,
+        "roas": 1.058
       },
       {
         "name": "Angebot",
-        "spend": 813.48,
-        "purchases": 17,
-        "revenue": 482.3,
+        "spend": 678.78,
+        "purchases": 16,
+        "revenue": 459.11,
         "anzeigen": 14,
-        "cpa": 47.85,
-        "roas": 0.593
+        "cpa": 42.42,
+        "roas": 0.676
+      },
+      {
+        "name": "Bold Claim",
+        "spend": 748.55,
+        "purchases": 17,
+        "revenue": 472.34,
+        "anzeigen": 4,
+        "cpa": 44.03,
+        "roas": 0.631
       },
       {
         "name": "USP",
-        "spend": 153.51,
+        "spend": 138.26,
         "purchases": 3,
         "revenue": 77.15,
-        "anzeigen": 2,
-        "cpa": 51.17,
-        "roas": 0.503
+        "anzeigen": 1,
+        "cpa": 46.09,
+        "roas": 0.558
+      },
+      {
+        "name": "UGC",
+        "spend": 683.33,
+        "purchases": 13,
+        "revenue": 348.9,
+        "anzeigen": 7,
+        "cpa": 52.56,
+        "roas": 0.511
+      },
+      {
+        "name": "Storytelling",
+        "spend": 331.43,
+        "purchases": 6,
+        "revenue": 163.67,
+        "anzeigen": 3,
+        "cpa": 55.24,
+        "roas": 0.494
       }
     ],
     "Kaufgrund": [
       {
-        "name": "Versandkostenfrei",
-        "spend": 292.63,
-        "purchases": 9,
-        "revenue": 264.56,
+        "name": "Nachhaltigkeit",
+        "spend": 320.58,
+        "purchases": 12,
+        "revenue": 339.21,
         "anzeigen": 3,
-        "cpa": 32.51,
-        "roas": 0.904
+        "cpa": 26.71,
+        "roas": 1.058
       },
       {
         "name": "Nachhaltig",
@@ -80,6 +98,15 @@
         "roas": 0.764
       },
       {
+        "name": "Rabatt",
+        "spend": 234.55,
+        "purchases": 7,
+        "revenue": 191.57,
+        "anzeigen": 3,
+        "cpa": 33.51,
+        "roas": 0.817
+      },
+      {
         "name": "Aktion",
         "spend": 267.28,
         "purchases": 7,
@@ -89,22 +116,13 @@
         "roas": 0.807
       },
       {
-        "name": "Mix",
-        "spend": 463.3,
-        "purchases": 11,
-        "revenue": 321.11,
-        "anzeigen": 1,
-        "cpa": 42.12,
-        "roas": 0.693
-      },
-      {
-        "name": "Rabatt",
-        "spend": 369.25,
-        "purchases": 8,
-        "revenue": 214.76,
+        "name": "Versandkostenfrei",
+        "spend": 744.18,
+        "purchases": 17,
+        "revenue": 472.34,
         "anzeigen": 3,
-        "cpa": 46.16,
-        "roas": 0.582
+        "cpa": 43.78,
+        "roas": 0.635
       },
       {
         "name": "Kein Plastik",
@@ -116,6 +134,15 @@
         "roas": 0.533
       },
       {
+        "name": "Landwirteunterstützen",
+        "spend": 331.43,
+        "purchases": 6,
+        "revenue": 163.67,
+        "anzeigen": 3,
+        "cpa": 55.24,
+        "roas": 0.494
+      },
+      {
         "name": "Black Friday",
         "spend": 59.97,
         "purchases": 1,
@@ -125,13 +152,13 @@
         "roas": 0.45
       },
       {
-        "name": "Abwechslung",
-        "spend": 123.59,
-        "purchases": 2,
-        "revenue": 56.26,
-        "anzeigen": 3,
-        "cpa": 61.8,
-        "roas": 0.455
+        "name": "Mix",
+        "spend": 232.1,
+        "purchases": 3,
+        "revenue": 84.65,
+        "anzeigen": 1,
+        "cpa": 77.37,
+        "roas": 0.365
       },
       {
         "name": "Black Week",
@@ -141,24 +168,6 @@
         "anzeigen": 6,
         "cpa": 80.3,
         "roas": 0.312
-      },
-      {
-        "name": "Ohne Schleppen",
-        "spend": 109.13,
-        "purchases": 1,
-        "revenue": 24.69,
-        "anzeigen": 3,
-        "cpa": 109.13,
-        "roas": 0.226
-      },
-      {
-        "name": "Einkaufsstress",
-        "spend": 135.53,
-        "purchases": 1,
-        "revenue": 26.98,
-        "anzeigen": 3,
-        "cpa": 135.53,
-        "roas": 0.199
       }
     ]
   }
